@@ -1,4 +1,4 @@
-### Que: how to know what rows were rejected while using a copy activity in ADF ?
+## Que: how to know what rows were rejected while using a copy activity in ADF ?
 
 When using the **Copy Activity** in Azure Data Factory (ADF), rows can be rejected during the copy process due to various reasons such as schema mismatches, data conversion errors, or integrity constraints. To identify the rejected rows and diagnose issues, you can use **fault tolerance** settings and logging mechanisms built into the Copy Activity.
 
@@ -91,7 +91,7 @@ By configuring **fault tolerance and error logging**, you can effectively captur
 
 ------------------------------------------------------------------------------------
 
-### Que: how to check the rejected rows while running a ADF Data Flow pipeline ? how to send the notification mentioning the rows which got rejected ?
+## Que: how to check the rejected rows while running a ADF Data Flow pipeline ? how to send the notification mentioning the rows which got rejected ?
 To **check rejected rows** while running an Azure Data Factory (ADF) pipeline and send notifications about the rejected rows, you can implement a few key mechanisms. Rejected rows usually occur due to **data validation failures, transformation errors, or mismatches** during operations like copying data or mapping in a **Data Flow**.
 
 Here’s a guide on how to handle rejected rows and send notifications:
