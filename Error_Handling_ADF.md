@@ -1,6 +1,6 @@
 ## Que: how to know what rows were rejected while using a copy activity in ADF ?
 
-When using the **Copy Activity** in Azure Data Factory (ADF), rows can be rejected during the copy process due to various reasons such as schema mismatches, data conversion errors, or integrity constraints. To identify the rejected rows and diagnose issues, you can use **fault tolerance** settings and logging mechanisms built into the Copy Activity.
+When using the **Copy Activity** in Azure Data Factory (ADF), rows can be rejected during the copy process due to various reasons such as **schema mismatches, data conversion errors, or integrity constraints.** To identify the rejected rows and diagnose issues, you can use **fault tolerance** settings and logging mechanisms built into the Copy Activity.
 
 Here's a step-by-step guide on how to check the rejected rows while using Copy Activity in ADF:
 
