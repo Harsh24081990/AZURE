@@ -50,7 +50,7 @@ Truncate load option is available here.
       - **Logging level:** `warning` and `info` : Info level will log all the copied files, skipped files and skipped rows. Warning level will log skipped files and skipped rows only.
       - following information will be captured in the log files generated at the location given in `Floder path`
          - Timestamp,Level,OperationName,OperationItem,Message
-  - Example of log file whowing 'rejected rows'
+  - Example of log file whowing 'rejected rows' with `warning` level
 ```
 Timestamp,Level,OperationName,OperationItem,Message
 2024-10-08 21:33:29.3040524,Warning,TabularRowSkip,"""xx"",""Employee_10"",""27"",""67152.33"",""Address_10"",","Exception occurred when converting value 'xx' for column name 'id' from type 'String' (precision:, scale:) to type 'Int32' (precision:10, scale:255). Additional info: Input string was not in a correct format."
