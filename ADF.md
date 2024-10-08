@@ -25,9 +25,14 @@
 
 - **Bulk insert table lock:** Use this to improve copy performance during bulk insert operation on table with no index from multiple clients.
 - **Pre-copy script:** Specify a script for Copy Activity to execute before writing data into sink table in each run. You can use this property to clean up the pre-loaded data.
-- **Disable perfromance metrics analysis:** This is to collect metrics such as DTU, DWU, RU, etc. for copy performance optimization and recommendations. If you are concerned with this behavior, please turn off this feature.
-----------------------------------------------------------
+- **Disable perfromance metrics analysis:** This is to collect metrics such as DTU, DWU, RU, etc. for copy performance optimization and recommendations. If you are concerned with this behavior, please turn off this feature. 
+---------------------------------------------------------- 
+ 
+## mapping tab 
+Truncate load option is available here.  
+![image](https://github.com/user-attachments/assets/58eae4d0-0119-45fb-9c08-fc0b9131ec0b) 
 
+---------------------------------------------------------------------
 ## Settings tab
 ![image](https://github.com/user-attachments/assets/392f1bc0-9491-4713-b6ee-9bbabcd60e44)
 
