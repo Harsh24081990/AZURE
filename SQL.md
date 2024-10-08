@@ -6,7 +6,7 @@ SELECT * FROM INFORMATION_SCHEMA.COLUMNS
 --WHERE TABLE_NAME = 'customer';
 ```
 -- see all the tables present
-`
+```sql
 SELECT * FROM INFORMATION_SCHEMA.TABLES
 --WHERE TABLE_NAME = 'customer';
-`
+```
