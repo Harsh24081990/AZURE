@@ -25,10 +25,20 @@
 - **Pre-copy script:** Specify a script for Copy Activity to execute before writing data into sink table in each run. You can use this property to clean up the pre-loaded data.
 - **Disable perfromance metrics analysis:** This is to collect metrics such as DTU, DWU, RU, etc. for copy performance optimization and recommendations. If you are concerned with this behavior, please turn off this feature.
 
-## Mapping
 
 ## Settings tab
-![image](https://github.com/user-attachments/assets/dfeadf79-f234-4f76-a3d5-0fdf9449fca2)
+![image](https://github.com/user-attachments/assets/392f1bc0-9491-4713-b6ee-9bbabcd60e44)
+
+- **Data consistency verification:** When selecting this option, copy activity will do additional data consistency verification between source and destination store after data movement. The verification includes file size check and checksum verification for binary files, and row count verification for tabular data.
+- **Fault tolerance:** When selecting this option, you can ignore some errors occurred in the middle of copy process. E.g. incompatible rows between source and destination store, file being deleted during data movement etc.
+    - Fault Tolerance options:-
+    ![image](https://github.com/user-attachments/assets/36fa4278-bcc1-4b57-82df-9712404bc337)
+    ![image](https://github.com/user-attachments/assets/2c8498a9-36b5-4479-9619-2dc39c0940ea)
+
+
+- **Enable Logging:** When selecting this option, you can log copied files, skipped files and rows.
+- **Enable stagging:** Specify whether to copy data via an interim staging store. Enable staging only for beneficial scenarios, e.g. load data into Azure Synapse Analytics via PolyBase, load data to/from Snowflake, load data from Amazon Redshift via UNLOAD or from HDFS via DistCp, etc.
+
 
 
 - **Maximum DIU:** Specify the maximum value of DIU to be used. Value can be 4-256. When you choose "Auto", the optimal DIU setting is dynamically applied based on your source-sink pair and data pattern.
