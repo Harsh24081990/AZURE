@@ -41,5 +41,20 @@
 
 ## User Properties
 
+-----------------------------------------------------------
+
+# Linked Services
+### while creating a LS there are 2 options available for 'selecting accounts'
+- From azure subscription
+- Enter manually
+<img width="425" alt="image" src="https://github.com/user-attachments/assets/97ea5a3a-9ce3-4b89-87c2-77504d927d4e">
+
+- Azure subscription: You can select a storage account from the list of available accounts in your Azure subscriptions, in which case you don’t need to enter account name and account key in free form text fields.
+
+- While choosing 'enter manually' we need to provide the 'URI' of the storage account and 'storage account key' manually. 
+<img width="376" alt="image" src="https://github.com/user-attachments/assets/792a23bc-5c25-4495-939d-77d91b4c52f3">
+
+
+
 
 
