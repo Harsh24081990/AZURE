@@ -48,6 +48,9 @@ Truncate load option is available here.
 
 - **Enable Logging:** When selecting this option, you can log copied files, skipped files and rows.
       - **Logging level:** `warning` and `info` : Info level will log all the copied files, skipped files and skipped rows. Warning level will log skipped files and skipped rows only.
+      - following information will be captured in the log files generated at the location given in `Floder path`
+         - Timestamp,Level,OperationName,OperationItem,Message
+  
       
 - **Enable stagging:** Specify whether to copy data via an interim staging store. Enable staging only for beneficial scenarios, e.g. load data into Azure Synapse Analytics via PolyBase, load data to/from Snowflake, load data from Amazon Redshift via UNLOAD or from HDFS via DistCp, etc.
 ----------------------------------------------------------
