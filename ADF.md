@@ -13,11 +13,13 @@
 
 # Copy activity 
 ## General tab
-<img width="410" alt="image" src="https://github.com/user-attachments/assets/681b5f13-6b18-45f6-a219-315301f66068">
-----------------------------------------------------------
+<img width="410" alt="image" src="https://github.com/user-attachments/assets/681b5f13-6b18-45f6-a219-315301f66068"> 
+---------------------------------------------------------
+
 ## Source tab
-<img width="418" alt="image" src="https://github.com/user-attachments/assets/925cacd1-3528-433b-af6f-2b1dc2354cda">
-----------------------------------------------------------
+<img width="418" alt="image" src="https://github.com/user-attachments/assets/925cacd1-3528-433b-af6f-2b1dc2354cda"> 
+---------------------------------------------------------
+
 ## Sink tab
 ![image](https://github.com/user-attachments/assets/98c8aeab-d1bc-4448-9b8c-3122cbfc508f)
 
@@ -58,9 +60,9 @@
 - Azure subscription: You can select a storage account from the list of available accounts in your Azure subscriptions, in which case you don’t need to enter account name and account key in free form text fields.
 
 - While choosing 'enter manually' we need to provide the 'URI' of the storage account and 'storage account key' manually. 
-<img width="376" alt="image" src="https://github.com/user-attachments/assets/792a23bc-5c25-4495-939d-77d91b4c52f3">
+<img width="376" alt="image" src="https://github.com/user-attachments/assets/792a23bc-5c25-4495-939d-77d91b4c52f3"> 
 
-
+----------------------------------------------------------------------
 
 
 
