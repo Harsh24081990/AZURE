@@ -49,7 +49,7 @@ Using the key vault make sure that no SAS tokens or secrets are directly shared 
 
 ![image](https://github.com/user-attachments/assets/b7334473-206d-4e89-b191-afe0e82af47c)
 
-**Make note of Key vault properties**
+##### Make note of Key vault properties
 
 ![image](https://github.com/user-attachments/assets/9081536c-3069-48e7-937b-0e57a712bf26)
 
