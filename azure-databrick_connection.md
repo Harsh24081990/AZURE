@@ -1,12 +1,13 @@
-## How to connect databrick with ADF
+# How to connect databrick with ADF
 
 - Create a linked service in ADF - Azure Databricks delta lake
 
 ![image](https://github.com/user-attachments/assets/f934b3b8-3bae-45b1-b7b4-a99e04f7a0ea)
 
-- select authenticaion methon as : Access token
-  - other options available are :
-    ![image](https://github.com/user-attachments/assets/3d3d3a82-b942-4f12-8c58-c89070507744)
+- select authenticaion method as : Access token
+  - other auth options available are :
+    
+    - ![image](https://github.com/user-attachments/assets/3d3d3a82-b942-4f12-8c58-c89070507744)
 
 - Select the databricks workspace
 - Provide the access token generated in databricks.
@@ -27,4 +28,4 @@
 
 ---------------------------------------------------------------------------------------------
 
-## How to connect databrick with Azure Storage Containers. 
+# How to connect databrick with Azure Storage Containers. 
