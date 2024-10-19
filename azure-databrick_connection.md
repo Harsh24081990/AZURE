@@ -54,9 +54,9 @@ Using the key vault make sure that no SAS tokens or secrets are directly shared 
 ![image](https://github.com/user-attachments/assets/9081536c-3069-48e7-937b-0e57a712bf26)
 
 ##### Now create a `Secret Scope` in databricks. In Azure databricks URL, at the end type --> #secreats/createScope
-	- give some `Scope Name`
-	- give `DNS Name` (from azure Key vault properties)
-	- give `Resource ID` (from azure Key vault properties)
+- give some `Scope Name`
+- give `DNS Name` (from azure Key vault properties)
+- give `Resource ID` (from azure Key vault properties)
 
 ![image](https://github.com/user-attachments/assets/9011f22b-a5b0-4d7f-ab8d-3fec09db6b22)
 
