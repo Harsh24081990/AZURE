@@ -1,4 +1,4 @@
-# How to connect databrick with ADF
+# How to connect databricks notebook with ADF
 
 - Create a linked service in ADF - `Azure Databricks delta lake`
 
@@ -18,7 +18,7 @@
 
 - Databricks --> User Settings --> `Generate New Tokan`: Copy and keep this token to be used in ADF.
 
-### Run databricks notbook from ADF. 
+### Run databricks notebook from ADF. 
 - Now once the LS is created, to run the databricks notebook, simply create a pipeline.
 - select the activity called "Notebook".
 - use the linked service we have created and select the path of the notebook to use that. 
@@ -28,4 +28,4 @@
 
 ---------------------------------------------------------------------------------------------
 
-# How to connect databrick with Azure Storage Containers. 
+# How to connect databrick with Azure Storage Containers (ADLS/Blob). 
