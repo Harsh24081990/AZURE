@@ -1,4 +1,4 @@
-# How to connect databricks notebook with ADF
+# 1. How to connect databricks notebook with ADF
 
 - Create a linked service in ADF - `Azure Databricks delta lake`
 
@@ -28,7 +28,7 @@
 
 ---------------------------------------------------------------------------------------------
 
-# How to connect databrick with Azure Storage Containers (ADLS/Blob). 
+# 2. How to connect databrick with Azure Storage Containers (ADLS/Blob). 
 For connecting databricks with ADLS we need to create `Mount Point`. This mounting can be done using following 3 options:-
 - Mounting through SAS Authentication
 - Mounting through App Registration
@@ -36,7 +36,7 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 
 ==================================================
 
-## Mounting through Secret Scope (Using Key Vault with SAS token or App secret)
+# Mounting through Secret Scope (Using Key Vault with SAS token or App secret)
 Using the key vault make sure that no SAS tokens or secrets are directly shared between systems, rather they use key valts to store the secrets and token and use them in encrypted manner so that no can see the the passwords. 
 
 - create a new `Key Valult` or use the existing one.
