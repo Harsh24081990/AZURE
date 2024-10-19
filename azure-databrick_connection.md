@@ -49,7 +49,7 @@ Using the key vault make sure that no SAS tokens or secrets are directly shared 
 
 ![image](https://github.com/user-attachments/assets/b7334473-206d-4e89-b191-afe0e82af47c)
 
-##### Make note of Key vault properties
+### Make note of Key vault properties
 
 ![image](https://github.com/user-attachments/assets/9081536c-3069-48e7-937b-0e57a712bf26)
 
@@ -65,16 +65,16 @@ Using the key vault make sure that no SAS tokens or secrets are directly shared 
 
 So basically we encrypt SAS token or app registry secret value using "Key Vault".
 
-
 [ databricks community account does not support Secret Scope. So we can create databricks account from Azure portal and there we can use secret scope]
 The main purpose of secret scope is to hide the password of azure from databricks. 
+
 -------------------------------------------------------------------------------------------------------------
 
 `dbutils` --- is databricks function (not spark function)
 	- `dbutils.fs.mounts()` ---> To list all the already created mount points. 
 	- `dbutils.fs.help()` -->  Displays all the dbutils command. 
+ 
 -------------------------------------------------------------------------------------------------------------
-![image](https://github.com/user-attachments/assets/b0589703-ef66-4e61-98d1-d22e05130c53)
 
 
 
