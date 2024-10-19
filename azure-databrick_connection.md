@@ -29,3 +29,8 @@
 ---------------------------------------------------------------------------------------------
 
 # How to connect databrick with Azure Storage Containers (ADLS/Blob). 
+For connecting databricks with ADLS we need to create `Mount Point`. This mounting can be done using following 3 options:-
+- Mounting through SAS Authentication
+- Mounting through App Registration![image](https://github.com/user-attachments/assets/0cea2547-9c57-407e-8483-3acd5088e0d8)
+
+
