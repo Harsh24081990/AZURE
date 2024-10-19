@@ -31,6 +31,51 @@
 # How to connect databrick with Azure Storage Containers (ADLS/Blob). 
 For connecting databricks with ADLS we need to create `Mount Point`. This mounting can be done using following 3 options:-
 - Mounting through SAS Authentication
-- Mounting through App Registration![image](https://github.com/user-attachments/assets/0cea2547-9c57-407e-8483-3acd5088e0d8)
+- Mounting through App Registration
+- Mounting through Secret Scope" -- Best Practice
+
+==================================================
+
+## Mounting through Secret Scope (Using Key Vault with SAS token or App secret)
+Using the key vault make sure that no SAS tokens or secrets are directly shared between systems, rather they use key valts to store the secrets and token and use them in encrypted manner so that no can see the the passwords. 
+
+- create a new `Key Valult` or use the existing one.
+
+	- Go to Key Vault
+	- In the left Pannel, select `Secrets`
+	- Click on 'Generate/Import' to **create a new secret.**
+	- Give some name and `secrete value` ex. `SAS token` or `APP Secrete`
+	- Create a secret
+
+![image](https://github.com/user-attachments/assets/b7334473-206d-4e89-b191-afe0e82af47c)
+
+**Make note of Key vault properties**
+
+![image](https://github.com/user-attachments/assets/9081536c-3069-48e7-937b-0e57a712bf26)
+
+##### Now create a `Secret Scope` in databricks. In Azure databricks URL, at the end type --> #secreats/createScope
+	- give some `Scope Name`
+	- give `DNS Name` (from azure Key vault properties)
+	- give `Resource ID` (from azure Key vault properties)
+
+![image](https://github.com/user-attachments/assets/9011f22b-a5b0-4d7f-ab8d-3fec09db6b22)
+
+##### Now this Scope (created in databricks) can be used in notebook code to connect with azure storage (ADLS).
+##### Use `scope` name and `key` in the `dbutils.fs.mount` code in databricks. 
+
+So basically we encrypt SAS token or app registry secret value using "Key Vault".
+
+
+[ databricks community account does not support Secret Scope. So we can create databricks account from Azure portal and there we can use secret scope]
+The main purpose of secret scope is to hide the password of azure from databricks. 
+-------------------------------------------------------------------------------------------------------------
+
+`dbutils` --- is databricks function (not spark function)
+	- `dbutils.fs.mounts()` ---> To list all the already created mount points. 
+	- `dbutils.fs.help()` -->  Displays all the dbutils command. 
+-------------------------------------------------------------------------------------------------------------
+![image](https://github.com/user-attachments/assets/b0589703-ef66-4e61-98d1-d22e05130c53)
+
+
 
 
