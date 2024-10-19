@@ -62,8 +62,8 @@ Using the key vault make sure that no SAS tokens or secrets are directly shared 
 
 ##### Now this Scope (created in databricks) can be used in notebook code to connect with azure storage (ADLS).
 ##### Use `scope` name and `key` in the `dbutils.fs.mount` code in databricks. 
-- Scope name --> The one we created secret scope in the databricks.
-- Key --> Name of the azure key vault's 'secrete' under which we have saved our SAS token or app registration secret.
+- `Scope name` --> The one we created secret scope in the databricks.
+- `Key` --> Name of the azure key vault's 'secrete' under which we have saved our SAS token or app registration secret.
 
 
 So basically we encrypt SAS token or app registry secret value using "Key Vault".
