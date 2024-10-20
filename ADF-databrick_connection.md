@@ -18,7 +18,7 @@
 
 - Databricks --> User Settings --> `Generate New Tokan`: Copy and keep this token to be used in ADF.
 
-### Run databricks notebook from ADF. 
+### Nowe we can Run databricks notebook from ADF. 
 - Now once the LS is created, to run the databricks notebook, simply create a pipeline.
 - select the activity called "Notebook".
 - use the linked service we have created and select the path of the notebook to use that. 
