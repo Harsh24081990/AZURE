@@ -27,6 +27,46 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 ## ======================================
 
 # Mounting through App Registration. (without using key vault's secret scope)
+###### App registration makes use of `MS Entra ID` (Earlier known as Active Directory). so rather than providing SAS token to the databricks, we register the app (databricks) in Entra ID and create a username and password for the app being registered. 
+	- Go to Azure --> `Microsoft Entra ID`
+	- Click `App registration` from left panel.
+	- Click on `+ New registration`
+	- Give some`Name` to the application we want to register (ex. databricks) --> Click on Register. 
+	- Note down the following from the app we just now registered:-
+		○ `Display name`
+		○ `Application (client) ID`
+		○ `Directory (tenant) ID`
+###### Now since we have the user id (client ID) ready, we also need to create password for the same.
+	- Open the app we registered --> Go to `**Certificates & secrets**` (In the left panel of the application)
+	- Click on `Client secrets` --> `+New client secret`
+	- Give some description and click `Add'
+	- It would generate a password (secret) with some 'Value' and 'Secret ID'. Make a note of `**Value**` of this secret. 
+
+###### Now, using Entra ID we have registered the application with username (Client ID) and password (Secret), The next thing is to provide desired access to this application. For doing that follow below steps:-
+	- Goto Home --> `ADLS account`
+	- Goto `Access Control (IAM)` (available in the left panel of the ADLS account)
+	- Click on --> `+ Add` --> `Add role assignment`
+	- In the `Add role assignment` window, search for `Storage Blob Data Contributor` (This role allows read, write and delete access to Azure Storage blob containers and data)
+	- Click 'Next', `Choose Assign access to` : `User, group or service principal`
+	- Search for the application name we had registered. 
+	- Click `Review plus assign`
+=========================
+###### Now go to Databricks. Use the `dbutils.fs.mount` command by providing details like :-
+	- container-name
+	- storage-account-name
+	- some mount point name 
+- Extra configs:
+	- client.id": "<application-id>
+	- client.secret": "<service-credential-key>" (value of the secret we created)
+	- <tennant-id> (mention this in the endpoint url)
+   
+- Now we can test the mount point using below code:
+```python
+%fs
+ls /mnt/somename
+```
+![image](https://github.com/user-attachments/assets/526a773c-b129-481d-af87-ad31740e4593)
+
 
 ## ======================================
 
