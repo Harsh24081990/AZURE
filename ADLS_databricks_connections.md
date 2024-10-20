@@ -6,6 +6,7 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 - Mounting through Secret Scope" -- Best Practice
 
 # *********************************************
+# -------------------------------------------------
 # Mounting through SAS authentication.
 
 - Generate SAS tokens.
