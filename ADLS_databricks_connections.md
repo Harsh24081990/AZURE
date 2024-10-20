@@ -6,8 +6,8 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 - Mounting through Secret Scope" -- Best Practice
 
 # *********************************************
-# -------------------------------------------------
-# Mounting through SAS authentication.
+
+# Mounting through SAS authentication. (without using key vault's secret scope)
 
 - Generate SAS tokens.
 	- Go to ADLS account
@@ -24,12 +24,14 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 - Give any mount point name while running the command.
 - Now we can use this mount point to access (read/write/modify) all the objects present in the ADLS container. 
 
-===================================================
+# -----------------------------------------------------
 
-# Mounting through App Registration.
+# Mounting through App Registration. (without using key vault's secret scope)
 
-# Mounting through Secret Scope (Using Key Vault with SAS token or App secret)
-Using the key vault make sure that no SAS tokens or secrets are directly shared between systems, rather they use key valts to store the secrets and token and use them in encrypted manner so that no can see the the passwords. 
+# -----------------------------------------------------
+
+# Using key valult's Secret Scope while doing mounting. - Best practice. 
+Using the key vault make sure that no SAS tokens or app secrets are directly shared between systems, rather they use key valts to store the secrets and token and use them in encrypted manner so that no can see the the passwords. 
 
 - create a new `Key Valult` or use the existing one.
 
