@@ -34,31 +34,31 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 - Click on `+ New registration`
 - Give some`Name` to the application we want to register (ex. databricks) --> Click on Register. 
 - Note down the following from the app we just now registered:-
-○ `Display name`
-○ `Application (client) ID`
-○ `Directory (tenant) ID`
+	○ `Display name`
+	○ `Application (client) ID`
+	○ `Directory (tenant) ID`
   
 ###### Now since we have the user id (client ID) ready, we also need to create password for the same.
 
-	- Open the app we registered --> Go to `**Certificates & secrets**` (In the left panel of the application)
-	- Click on `Client secrets` --> `+New client secret`
-	- Give some description and click `Add'
-	- It would generate a password (secret) with some 'Value' and 'Secret ID'. Make a note of `**Value**` of this secret. 
+- Open the app we registered --> Go to `**Certificates & secrets**` (In the left panel of the application)
+- Click on `Client secrets` --> `+New client secret`
+- Give some description and click `Add'
+- It would generate a password (secret) with some 'Value' and 'Secret ID'. Make a note of `**Value**` of this secret. 
 
 ###### Now, using Entra ID we have registered the application with username (Client ID) and password (Secret), The next thing is to provide desired access to this application. For doing that follow below steps:-
 
-	- Goto Home --> `ADLS account`
-	- Goto `Access Control (IAM)` (available in the left panel of the ADLS account)
-	- Click on --> `+ Add` --> `Add role assignment`
-	- In the `Add role assignment` window, search for `Storage Blob Data Contributor` (This role allows read, write and delete access to Azure Storage blob containers and data)
-	- Click 'Next', `Choose Assign access to` : `User, group or service principal`
-	- Search for the application name we had registered. 
-	- Click `Review plus assign`
+- Goto Home --> `ADLS account`
+- Goto `Access Control (IAM)` (available in the left panel of the ADLS account)
+- Click on --> `+ Add` --> `Add role assignment`
+- In the `Add role assignment` window, search for `Storage Blob Data Contributor` (This role allows read, write and delete access to Azure Storage blob containers and data)
+- Click 'Next', `Choose Assign access to` : `User, group or service principal`
+- Search for the application name we had registered. 
+- Click `Review plus assign`
 =========================
 ###### Now go to Databricks. Use the `dbutils.fs.mount` command by providing details like :-
-	- container-name
-	- storage-account-name
-	- some mount point name 
+- container-name
+- storage-account-name
+- some mount point name 
 - Extra configs:
 	- client.id": "<application-id>
 	- client.secret": "<service-credential-key>" (value of the secret we created)
