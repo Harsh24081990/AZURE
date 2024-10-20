@@ -24,7 +24,7 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 - Give any mount point name while running the command.
 - Now we can use this mount point to access (read/write/modify) all the objects present in the ADLS container. 
 
-## ======================================
+# *********************************************
 
 # Mounting through App Registration. (without using key vault's secret scope)
 ###### App registration makes use of `MS Entra ID` (Earlier known as Active Directory). so rather than providing SAS token to the databricks, we register the app (databricks) in Entra ID and create a username and password for the app being registered. 
@@ -71,9 +71,9 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 ls /mnt/somename
 ```
 
-## ======================================
+# *********************************************
 
-# Using key valult's Secret Scope while doing mounting. - Best practice. 
+# Mounting Using key valult's Secret Scope while doing mounting. - Best practice. 
 Using the key vault make sure that no SAS tokens or app secrets are directly shared between systems, rather they use key valts to store the secrets and token and use them in encrypted manner so that no can see the the passwords. 
 
 - create a new `Key Valult` or use the existing one.
