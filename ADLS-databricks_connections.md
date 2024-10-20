@@ -50,11 +50,12 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 - Goto Home --> `ADLS account`
 - Goto **`Access Control (IAM)`** (available in the left panel of the ADLS account)
 - Click on --> `+ Add` --> **`Add role assignment`**
-- In the `Add role assignment` window, search for **`Storage Blob Data Contributor`** (This role allows read, write and delete access to Azure Storage blob containers and data)
+- In the Add role assignment window, search for **`Storage Blob Data Contributor`** (This role allows read, write and delete access to Azure Storage blob containers and data)
 - Click 'Next', `Choose Assign access to` : `User, group or service principal`
 - Search for the application name we had registered. 
 - Click `Review plus assign`
-=========================
+
+###### ---------------------------------------
 ###### Now go to Databricks. Use the `dbutils.fs.mount` command by providing details like :-
 - container-name
 - storage-account-name
