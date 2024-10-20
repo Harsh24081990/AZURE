@@ -34,7 +34,28 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 - Mounting through App Registration
 - Mounting through Secret Scope" -- Best Practice
 
-==================================================
+====================================================================================
+# Mounting through SAS authentication.
+
+- Generate SAS tokens.
+	- Go to ADLS account
+   	- under `Security + Networking` select `Shared access signature`
+   	- Fill the required details and click on 'Generate SAS and connection string'
+
+  ![image](https://github.com/user-attachments/assets/f59581a7-5341-40aa-9fc7-97f0c18455a6)
+
+  - Make note of:
+    	- Storage account name
+    	- Container_name
+    	- SAS token
+
+  - Give the above details in the databricks `dbutils.fs.mount` cammand.
+  - Give any mount point name while running the command.
+  - Now we can use this mount point to access (read/write/modify) all the objects present in the ADLS container. 
+
+====================================================================================
+
+# Mounting through App Registration.
 
 # Mounting through Secret Scope (Using Key Vault with SAS token or App secret)
 Using the key vault make sure that no SAS tokens or secrets are directly shared between systems, rather they use key valts to store the secrets and token and use them in encrypted manner so that no can see the the passwords. 
