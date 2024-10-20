@@ -10,7 +10,7 @@
     ![image](https://github.com/user-attachments/assets/3d3d3a82-b942-4f12-8c58-c89070507744)
 
 - Select the databricks workspace
-- Provide the access token generated in databricks.
+- Provide the access token (generated in databricks).
 - Select the Cluster ID
 ![image](https://github.com/user-attachments/assets/7d509139-4060-4b5e-8644-29fd15659273)
 
