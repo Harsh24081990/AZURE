@@ -81,7 +81,7 @@ Using the key vault make sure that no SAS tokens or app secrets are directly sha
 	- Go to Key Vault
 	- In the left Pannel, select `Secrets`
 	- Click on 'Generate/Import' to **create a new secret.**
-	- Give some name and `secrete value` ex. `SAS token` or `APP Secrete`
+	- Give some `name` and `secrete value`
 	- Create a secret
 
 ![image](https://github.com/user-attachments/assets/b7334473-206d-4e89-b191-afe0e82af47c)
