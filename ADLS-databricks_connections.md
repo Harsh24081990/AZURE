@@ -28,6 +28,7 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 
 # Mounting through App Registration. (without using key vault's secret scope)
 ###### App registration makes use of `MS Entra ID` (Earlier known as Active Directory). so rather than providing SAS token to the databricks, we register the app (databricks) in Entra ID and create a username and password for the app being registered. 
+
 	- Go to Azure --> `Microsoft Entra ID`
 	- Click `App registration` from left panel.
 	- Click on `+ New registration`
@@ -36,13 +37,16 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 		○ `Display name`
 		○ `Application (client) ID`
 		○ `Directory (tenant) ID`
+  
 ###### Now since we have the user id (client ID) ready, we also need to create password for the same.
+
 	- Open the app we registered --> Go to `**Certificates & secrets**` (In the left panel of the application)
 	- Click on `Client secrets` --> `+New client secret`
 	- Give some description and click `Add'
 	- It would generate a password (secret) with some 'Value' and 'Secret ID'. Make a note of `**Value**` of this secret. 
 
 ###### Now, using Entra ID we have registered the application with username (Client ID) and password (Secret), The next thing is to provide desired access to this application. For doing that follow below steps:-
+
 	- Goto Home --> `ADLS account`
 	- Goto `Access Control (IAM)` (available in the left panel of the ADLS account)
 	- Click on --> `+ Add` --> `Add role assignment`
