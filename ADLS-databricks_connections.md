@@ -60,17 +60,15 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 - storage-account-name
 - some mount point name 
 - Extra configs:
-	- client.id": "<application-id>
-	- client.secret": "<service-credential-key>" (value of the secret we created)
-	- <tennant-id> (mention this in the endpoint url)
+	- client.id": "application-i>"
+	- client.secret": "service-credential-key" (value of the secret we created)
+	- tennant-id (mention this in the endpoint url)
    
 - Now we can test the mount point using below code:
 ```python
 %fs
 ls /mnt/somename
 ```
-![image](https://github.com/user-attachments/assets/526a773c-b129-481d-af87-ad31740e4593)
-
 
 ## ======================================
 
