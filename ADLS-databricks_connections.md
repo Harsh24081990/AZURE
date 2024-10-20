@@ -20,8 +20,19 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
   - Storage account name
   - Container_name
   - SAS token
+  - Any mount point name
 - Give the above details in the databricks `dbutils.fs.mount` cammand.
-- Give any mount point name while running the command.
+
+```python
+# Azure Container name
+# Azure Stoage account name
+# Azure Storage account SAS token
+# Databricks Mount point name (it could be anything /mnt/.....)
+
+#code template
+dbutils.fs.mount( source = 'wasbs://<conatiner-name>@<storage-account-name>.blob.core.windows.net', 
+                 mount_point= '<mount-point-name>', extra_configs ={'fs.azure.sas.<conatiner-name>.<storage-account-name>.blob.core.windows.net':'<SAS-Token>'})
+```
 - Now we can use this mount point to access (read/write/modify) all the objects present in the ADLS container. 
 
 # *********************************************
@@ -64,6 +75,26 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 	- **client.id**: "application-id" (of the registered app)
 	- **client.secret**: "service-credential-key" (**value** of the secret we created)
 	- **tennant-id** (mention this in the endpoint url in dbutil command)
+
+```python
+# Container name (azure container name)
+# Stoage account name (azure storage account)
+# Tennant Id (tenant id of the registered app)
+# Application Id (app id of the registered app)
+# Secret value (value of the secreate we created for the registered app)
+# databricks Mount point name (it could be anything /mnt/.....)
+
+#Code Template 
+
+configs = {"fs.azure.account.auth.type": "OAuth",
+       "fs.azure.account.oauth.provider.type": "org.apache.hadoop.fs.azurebfs.oauth2.ClientCredsTokenProvider",
+       "fs.azure.account.oauth2.client.id": "<application-id>"",
+       "fs.azure.account.oauth2.client.secret": "<service-credential-key>",
+       "fs.azure.account.oauth2.client.endpoint": "https://login.microsoftonline.com/<tennant-id>/oauth2/token",
+       "fs.azure.createRemoteFileSystemDuringInitialization": "true"}
+
+dbutils.fs.mount(source = "abfss://<container-name>@<storage-account-name>.dfs.core.windows.net",mount_point = "<mount-point-name>",extra_configs = configs)
+```
    
 - Now we can test the mount point using below code:
 ```python
@@ -101,6 +132,27 @@ Using the key vault make sure that no SAS tokens or app secrets are directly sha
 ##### Use `scope` name and `key` in the `dbutils.fs.mount` code in databricks. 
 - `Scope name` --> The one we created secret scope in the databricks.
 - `Key` --> Name of the azure key vault's 'secrete' under which we have saved our SAS token or app registration secret.
+
+```python
+# Azure Container name
+# Azure Stoage account name
+# Tennant Id (tenant id of the registered app)
+# Application Id (app id of the registered app)
+# databricks Mount point name (it could be anything /mnt/.....)
+# Databricks secret scope name
+# Azure key vault key name containing the secret info
+
+#Code Template 
+
+configs = {"fs.azure.account.auth.type": "OAuth",
+       "fs.azure.account.oauth.provider.type": "org.apache.hadoop.fs.azurebfs.oauth2.ClientCredsTokenProvider",
+       "fs.azure.account.oauth2.client.id": "<application-id>"",
+       "fs.azure.account.oauth2.client.secret": dbutils.secrets.get(scope="<databricks-secret-scope-name>",key="<key-vault-secret-name>"),
+       "fs.azure.account.oauth2.client.endpoint": "https://login.microsoftonline.com/<tennant-id>/oauth2/token",
+       "fs.azure.createRemoteFileSystemDuringInitialization": "true"}
+
+dbutils.fs.mount(source = "abfss://<container-name>@<storage-account-name>.dfs.core.windows.net",mount_point = "<mount-point-name>",extra_configs = configs)
+```
 
 ## ======================================
 
