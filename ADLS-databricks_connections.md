@@ -56,14 +56,14 @@ For connecting databricks with ADLS we need to create `Mount Point`. This mounti
 - Click `Review plus assign`
 
 ###### ---------------------------------------
-###### Now go to Databricks. Use the `dbutils.fs.mount` command by providing details like :-
+###### Now go to Databricks. Use the `dbutils.fs.mount` command with below details like :-
 - container-name
 - storage-account-name
 - some mount point name 
 - Extra configs:
-	- client.id": "application-i>"
-	- client.secret": "service-credential-key" (value of the secret we created)
-	- tennant-id (mention this in the endpoint url)
+	- **client.id**: "application-i>"
+	- **client.secret**: "service-credential-key" (value of the secret we created)
+	- **tennant-id** (mention this in the endpoint url)
    
 - Now we can test the mount point using below code:
 ```python
