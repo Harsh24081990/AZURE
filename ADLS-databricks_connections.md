@@ -133,6 +133,7 @@ Using the key vault make sure that no SAS tokens or app secrets are directly sha
 - `Scope name` --> The one we created secret scope in the databricks.
 - `Key` --> Name of the azure key vault's 'secrete' under which we have saved our SAS token or app registration secret.
 
+### # Note : WHhile using the Azure key vault, everything remains same as using app registration without key vault, only chage is that instead of passing client.secret value directly, here we need to use "dbutils.secrets.get" method and provide 'scope name` and 'key'.
 ```python
 # Azure Container name
 # Azure Stoage account name
