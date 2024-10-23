@@ -14,7 +14,7 @@ Azure RBAC allows you to assign specific roles to users, groups, and application
   3. Click on the **Access control (IAM)** option.
   4. Click on **Add role assignment**.
   5. Select the role you want to assign.
-  6. Choose the user, group, or service principal you want to assign the role to.
+  6. Choose the **user, group, or service principal** you want to assign the role to.
   7. Click **Save** to apply the changes.
 
 - **Create Custom Roles (if needed)**:
