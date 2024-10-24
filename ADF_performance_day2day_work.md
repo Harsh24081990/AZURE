@@ -139,3 +139,18 @@ if __name__ == "__main__":
    - Create datasets pointing to the source folder (where the JSON files are) and the output folders (`JSON_OK` and `REJECTED`).
    - Ensure that the Custom Activity can access these datasets.
 ------------------------------------------------------------------------------
+
+# Example 4: 
+in one of the caclulated field, suddenly one larger value started coming. the datatype was int for that column. 
+In ADF monitor the error was not specific to the data type issue. which made us clueless. Then I did the POS by taking the rejected record and trying to load that manually in a similar type of columns . then we got to know that this is the isuse with the size of the data. 
+we got the table modified and change it to bigint which resolved this frequent failure. 
+
+cross Que : 
+How you got the reject row ? how you send it to one perticuler folder ?
+https://github.com/Harsh24081990/azure/blob/main/Error_Handling_ADF.md
+Int col length:
+https://github.com/Harsh24081990/azure/blob/main/SQL.md#create-table
+
+-----------------------------------------------------------------------------------------------
+
+
