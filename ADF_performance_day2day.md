@@ -1,7 +1,7 @@
-### What are the day to day issues you face while working as a data engineer using Azure data factory ? explain 5 issues you have faced so far ?
+## What are the day to day issues you face while working as a data engineer using Azure data factory ? explain 5 issues you have faced so far ?
 While working as a data engineering lead, mostly I had to work with creating the pipelines and reviewing the pipelines created by team members and do the performace optimization whereever possible.  
 
-## Example 1: 
+# Example 1: 
 Once I faced a performance issue with a data pipeline in Azure Data Factory (ADF) that involved loading a large dataset from an Azure Blob Storage into a SQL Database. The pipeline was taking significantly longer than expected to complete. Here’s how I approached the problem:
 
 ### Step 1: Identify the Bottleneck
@@ -33,7 +33,7 @@ Once I faced a performance issue with a data pipeline in Azure Data Factory (ADF
 
 --------------------------------------------------------------------------------------------------------------------
 
-## Example 2:
+# Example 2:
 Sure! Here’s a more concise version of the performance optimization example:
 
 ### Scenario: ETL Process for Sales Data
@@ -62,3 +62,80 @@ Sure! Here’s a more concise version of the performance optimization example:
 Total execution time improved from 3 hours to 1 hour and 10 minutes, increasing throughput to about 5,000 records per second—an overall performance improvement of 63%.
 
 -----------------------------------------------------------------------------------
+
+# Example 3: (Have you used custom activity ?)
+One of the source team was sending json file in incorrect format. not sure if how they were generating that file or may be doing some manualy updates on the file which was making it incorrect json. and our jobs were frequently failing alomost 5-6 time each month. 
+I setup a generic json validtion pipeline using custom activity , I create a python file which was checking the json file and sending it to a JSON_OK folder if the file is valid and sending it to REJECTED folder otherwise. 
+This saved a lot of job failur at our end. 
+
+To validate a JSON file in Azure Data Lake Storage (ADLS) Gen2 and handle it accordingly using an Azure Data Factory (ADF) pipeline, follow the steps below, including a Python script and pipeline configuration details.
+
+#### Step 1: Python Script to Validate JSON
+
+Create a Python script named `validate_json.py` that checks if a file is a valid JSON format and moves it to the appropriate folder.
+
+```python
+import json
+import os
+from azure.storage.filedatalake import DataLakeServiceClient
+
+def validate_json(file_path):
+    try:
+        with open(file_path, 'r') as file:
+            json.load(file)
+        return True
+    except (ValueError, FileNotFoundError):
+        return False
+
+def move_file(service_client, source_path, destination_path):
+    file_system_client = service_client.get_file_system_client(file_system="your-file-system-name")
+    file_client = file_system_client.get_file_client(source_path)
+    
+    # Copy the file to the destination path
+    destination_file_client = file_system_client.get_file_client(destination_path)
+    destination_file_client.start_copy_from_url(file_client.url)
+    
+    # Delete the original file
+    file_client.delete_file()
+
+def main():
+    # Set up Data Lake Service Client
+    account_name = "<your_account_name>"
+    credential = "<your_credential>"
+    service_client = DataLakeServiceClient(account_url=f"https://{account_name}.dfs.core.windows.net", credential=credential)
+    
+    # Input file path from environment variable
+    input_file = os.environ['INPUT_FILE']
+    
+    if validate_json(input_file):
+        print("JSON is valid. Moving to JSON_OK folder.")
+        json_ok_path = f"JSON_OK/{os.path.basename(input_file)}"
+        move_file(service_client, input_file, json_ok_path)
+    else:
+        print("Invalid JSON. Moving to REJECTED folder.")
+        rejected_path = f"REJECTED/{os.path.basename(input_file)}"
+        move_file(service_client, input_file, rejected_path)
+
+if __name__ == "__main__":
+    main()
+```
+
+#### Step 2: Create an Azure Data Factory Pipeline
+
+1. **Create a New Pipeline**: Go to Azure Data Factory and create a new pipeline named `pipe_validate_json`.
+
+2. **Add a Custom Activity**:
+   - Drag the **Custom Activity** onto the pipeline canvas.
+   - Configure the Custom Activity:
+     - **Batch Account**: Select your Azure Batch account.
+     - **Command**: Specify the command to run your script. Assuming Python is available in your environment:
+       ```
+       python validate_json.py
+       ```
+     - **Resource Files**: Add `validate_json.py` as a resource file so it will be available when the activity runs.
+     - **Environment Variables**: Add an environment variable called `INPUT_FILE` to specify the path of the JSON file in ADLS, e.g., `input-container/your_json_file.json`.
+
+3. **Set Up Input and Output Datasets**:
+   - Create datasets pointing to the source folder (where the JSON files are) and the output folders (`JSON_OK` and `REJECTED`).
+   - Ensure that the Custom Activity can access these datasets.
+------------------------------------------------------------------------------
