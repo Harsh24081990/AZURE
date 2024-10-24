@@ -10,11 +10,23 @@ Once I faced a performance issue with a data pipeline in Azure Data Factory (ADF
 
 ### Step 2: Analyze the Source and Sink
 - **Source Data**: The data was stored in a Parquet format in Azure Blob Storage, which is usually efficient for reading.
-- **Sink Database**: The target was an Azure SQL Database. I checked the database performance metrics and found that it was not under heavy load and had sufficient DTUs available.
+- **Sink Database**: The target was an Azure SQL Database. I checked the database performance metrics and found that it was not under heavy load and had sufficient DTUs available
+
+### what is DTU ?
+- [DTU stands for Database Transaction Unit. It is a performance metric used by Azure SQL Database to represent the amount of resources (CPU, memory, and I/O) allocated to your database.
+- DTUs combine CPU, memory, and read/write rates into a single unit, simplifying resource management and performance monitoring.
+  ### how to know if more DTU are needed or current allocation is good ?
+- CPU Utilization: Monitor the CPU percentage. Consistently high CPU usage (e.g., above 80%) may indicate that you need more DTUs.
+DTU Consumption: Check the DTU consumption metric to see how much of your allocated DTUs are being used.
+Memory Usage: High memory utilization can also signal a need for more DTUs.
+I/O Latency: Look at the read and write latency. Increased latency may suggest I/O bottlenecks.
 
 ### Step 3: Check Pipeline Configuration
 - **Data Movement**: I reviewed the configuration of the copy activity. It was set to a single copy parallelism, which limits the pipeline to only one concurrent copy.
 - **Resolution**: I increased the parallel copy option to 4, allowing multiple concurrent connections to the source and sink.
+- in short
+- **Degree of copy parallesism** : changed it from 1 to 4
+- M**aximum Data Integraion Unit (DIU)**: changed in from 2 to 'Auto'
 
 ### Step 4: Optimize Data Flow
 - **Partitioning**: I split the dataset based on a date column, which allowed for smaller, more manageable chunks of data to be processed.
