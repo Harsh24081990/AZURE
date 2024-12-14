@@ -2,10 +2,10 @@
 - filename abc.xlsx have 2 tabs (worksheets) named -- a,b
 
 
-1- Create a LS pointing to ADLS service where file is present. and use this LS to create the dataset
-2- Create dataset named DS_Excel. 
+1. Create a LS pointing to ADLS service where file is present. and use this LS to create the dataset.
+2. Create dataset named DS_Excel. 
 DS type --> ADLS Gen2 Format = Excel
-3- Worksheet mode, we have 2 options "Name" and "Index"
+3. Worksheet mode, we have 2 options "Name" and "Index"
 --select "index" so that we can provice the index as 0,1 etc. for all the worksheets in a loop and once the sheets are over the copy will fail then we can come out of the loop. 
 For Ex. in our case copy will work for index 0 and 1 as there are only two sheets and copy will fail for the index 2.
 4. Now to make the index dynamic edit the index. and create New parameter for the DS named "sheetIndex" and use this parameter in "Add dynamic contenet of the "Sheet index" Ex. @dataset().sheetIndex
