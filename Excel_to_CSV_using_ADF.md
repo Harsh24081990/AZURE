@@ -49,3 +49,26 @@ Set IsError = @bool(1) so IsError will become True if the copy fails.
 **Note**: At the end of pipeline run the status of the pipeline will show as Failed because the last iteration of the loop will be failed.. 
 To avoid showing the pipeline status as Failed, we can add one dummy Wait activity after "until" in the pipeline which will be success so the overall status of the pipeline will come as success. 
 
+
+# Simple way
+
+1. Create a source DS of type Excel. In source DS, choose 'Worksheet mode' as "Name"
+- we need to pass the Sheet name dynamically.
+- create a DS parameter named ds_param_sheetname
+- In Connection tab Edit the Sheet name to add dynamic content and give --> @dataset().ds_param_sheetname
+
+2. Similarly create target DS of CSV type.
+- create a DS param named ds_param_filename
+- In connection tab give filename (add dynamic content) as --> @concat(dataset().dspparam_filename.'.csv')
+
+3. Create a pipeline.
+- add "For Each" activity --> Settings tab --> Items* --> add dynamic content --> give array of elements which is our sheet names. 
+Ex. @createArray('sheet1', 'sheet2')
+
+4. Now add a "copy" activity inside 'For Each"
+ - In Source tab, add Source', Source dataset.
+and in Dataset properties, select ds_param_sheetname as @item()
+- In Sink tab --> dataset properties, select ds_param_filenname as @item()
+
+Note : we can also maintain the sheetnames in a separate file or table and take a lookup on that file and iterate over items.
+- But the easiest way is to mention the sheet names directly inside for Each activity **CreateArray** Function.
