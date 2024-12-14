@@ -45,6 +45,7 @@ Set IsError = @bool(1) so IsError will become True if the copy fails.
 **Note**: At the end of pipeline run the status of the pipeline will show as Failed because the last iteration of the loop will be failed.. 
 To avoid showing the pipeline status as Failed, we can add one dummy Wait activity after "until" in the pipeline which will be success so the overall status of the pipeline will come as success. 
 
+-----------------------------------------------------------------
 
 # Simple way
 
