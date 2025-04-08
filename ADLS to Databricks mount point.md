@@ -72,11 +72,11 @@ Make sure to replace `"your-adls-account-name"`, `"your-container-name"`, and `"
    - If ADLS has a **firewall rule** restricting access to specific networks, ensure that the VNet where Databricks is running is allowed.
 
 ### **Summary of Steps**
-```
+
 1. **Create a private endpoint for ADLS** and associate it with a **VNet**.
 2. **Configure Azure Databricks** to use **VNet Injection** for VNet access.
 3. **Mount ADLS to Databricks** using a private IP address through the VNet.
 4. **Ensure DNS resolution** is set up correctly for private endpoints.
 5. **Ensure appropriate permissions** and firewall settings for secure access.
-```
+
 By implementing **Private Link** and **VNet integration**, you can securely connect **Azure Databricks** to **Azure Data Lake Storage (ADLS)**, even when ADLS is restricted to **private endpoints** only.
