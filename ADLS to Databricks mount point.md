@@ -71,7 +71,7 @@ Make sure to replace `"your-adls-account-name"`, `"your-container-name"`, and `"
    - Ensure that the **ADLS** firewall settings allow traffic from the Databricks subnet or VNet.
    - If ADLS has a **firewall rule** restricting access to specific networks, ensure that the VNet where Databricks is running is allowed.
 
-### **Summary of Steps**
+# **Summary of Steps**
 
 1. **Create a private endpoint for ADLS** and associate it with a **VNet**.
 2. **Configure Azure Databricks** to use **VNet Injection** for VNet access.
