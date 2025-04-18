@@ -101,3 +101,46 @@ You can also leverage ADF’s **monitoring and logging features** for data recon
 - **Built-in Monitoring and Alerts**: Leverage ADF monitoring and Azure Monitor to automate reconciliation alerts.
 
 These methods provide flexibility depending on your reconciliation requirements in ADF.
+
+
+
+
+## Use ADF System Variables & Activity Outputs (for same pipeline reconciliation)
+
+### 🛠️ **Steps to Implement**
+
+### 1. **Add a Copy Activity**
+- Name it `CopyData`
+- Configure source and sink
+
+### 2. **Add Pipeline Variables**
+- `sourceCount` (Integer)
+- `targetCount` (Integer)
+
+### 3. **Set Variables**
+- `SetSourceCount`:  
+  ```@activity('CopyData').output.rowsRead```
+- `SetTargetCount`:  
+  ```@activity('CopyData').output.rowsCopied```
+
+### 4. **Add If Condition**
+Expression:
+```@equals(variables('sourceCount'), variables('targetCount'))```
+
+**True branch**:
+- Proceed or log success (e.g., via Stored Proc)
+
+**False branch**:
+- Log failure
+- Optional: Add **Fail activity** or alert via Logic App
+
+---
+
+## 💡 Optional: Logging
+Store results in a SQL table or log file with:
+- RunId: `@pipeline().RunId`
+- Source/Target rows
+- Status
+- Timestamp: `@utcnow()`
+
+---
