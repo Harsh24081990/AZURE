@@ -11,7 +11,7 @@
 ## 🛠 Prerequisites for Mounting ADLS in Databricks (Production Setup)
 
 ### 1. **Use a Service Principal (SPN)**  
-You’ll need an Azure AD **Service Principal** that has permission to access the ADLS account.
+You’ll need an Azure AD (Entra ID) **Service Principal** that has permission to access the ADLS account.
 
 - **Assign roles** to this SPN on ADLS:
   - `Storage Blob Data Contributor` or `Reader`
