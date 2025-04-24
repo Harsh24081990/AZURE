@@ -1,4 +1,7 @@
+----------
 Best Practice to use mount points --> https://github.com/Harsh24081990/databricks/blob/main/Mount_point_best_practice.md
+
+------------
 
 #### In production, ADF and ADB are usually within the same VNet (or securely peered), allowing them to access ADLS via private endpoints. However even if **ADF and ADB are in the same VNet (or peered)** and **ADLS has private endpoint access**, **mounting ADLS in Databricks notebooks still requires a few key prerequisites**. Here's the full picture:
 
