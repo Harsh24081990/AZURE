@@ -1,82 +1,82 @@
-Yes, **Azure Databricks** (ADB) can connect to **Azure Data Lake Storage (ADLS)** using **mount points**, but as you've correctly mentioned, issues arise when ADLS is configured to **block public endpoints** (i.e., when it's restricted to private endpoint access only), which can prevent Databricks from accessing the storage over the public internet.
+### In production, ADF and ADB are usually within the same VNet (or securely peered), allowing them to access ADLS via private endpoints. However even if **ADF and ADB are in the same VNet (or peered)** and **ADLS has private endpoint access**, **mounting ADLS in Databricks notebooks still requires a few key prerequisites**. Here's the full picture:
 
-In such cases, you need to make sure that Databricks is able to access ADLS securely through **private endpoints** or **VNet (Virtual Network) integration**. Let me walk you through how to set this up and resolve the issue:
+---
 
-### **Challenges with Public Endpoints Blocked**
+## ✅ Can You *Directly* Mount ADLS in Databricks?
 
-When **Azure Data Lake Storage (ADLS)** is restricted to **private endpoints** (i.e., it's only accessible through **private IP addresses** within a specific Virtual Network), trying to connect from **Azure Databricks** over the public endpoint will fail, because Databricks tries to access ADLS over the public internet.
+🔸 **Not immediately** — even with network setup in place, **you need to configure authentication and permissions first** before you can mount.
 
-### **Steps to Resolve This Issue**
+---
 
-1. **Set Up Private Link for ADLS**
-   - **Azure Private Link** allows you to access **Azure resources** like **ADLS** securely over a private endpoint within a virtual network (VNet), bypassing public internet access.
-   - You'll need to create a **private endpoint** for **ADLS** and integrate it into your VNet. This ensures that Databricks can access ADLS securely.
+## 🛠 Prerequisites for Mounting ADLS in Databricks (Production Setup)
 
-#### a. **Create a Private Endpoint for ADLS**
+### 1. **Use a Service Principal (SPN)**  
+You’ll need an Azure AD **Service Principal** that has permission to access the ADLS account.
 
-1. In the **Azure Portal**, navigate to your **Azure Data Lake Storage (ADLS)** account.
-2. Under the **Networking** section, select **Private Endpoint Connections**.
-3. Click on **+ Private Endpoint** to create a new private endpoint.
-4. During the private endpoint creation:
-   - Select the **VNet** that **Databricks** will use to access ADLS (ensure Databricks is within the same VNet or peered VNet).
-   - Choose the **subnet** within the VNet.
-   - Associate the private endpoint with your **ADLS** resource.
-5. Once created, the **private endpoint** will have a **private IP address** within the VNet.
+- **Assign roles** to this SPN on ADLS:
+  - `Storage Blob Data Contributor` or `Reader`
+  - Scope: at **container or storage account level**
 
-#### b. **Update Databricks Cluster to Use VNet Integration**
+---
 
-1. Go to your **Databricks Workspace** in the **Azure Portal**.
-2. Configure the **Databricks cluster** to connect to the VNet. You need to ensure the cluster can access the **private endpoint** you created for ADLS.
-   - In the Databricks workspace, navigate to **Clusters**.
-   - When creating or configuring a cluster, select **VNet Injection** (this is Databricks’ VNet integration feature) and choose the **VNet** where the ADLS private endpoint resides.
-   
-#### c. **Mount ADLS Using Databricks Mount Point**
+### 2. **Create a Secret Scope in Databricks**  
+Store the Service Principal’s **client ID**, **client secret**, and **tenant ID** securely.
 
-Once the private endpoint is set up, you can **mount** the **Azure Data Lake Storage** using Databricks' **DBFS (Databricks File System)**, just like you would if ADLS were accessible through public endpoints, but now the traffic will go through the private IP.
+```bash
+# From Databricks CLI or UI:
+databricks secrets create-scope --scope adls-secrets
+databricks secrets put --scope adls-secrets --key client-id
+databricks secrets put --scope adls-secrets --key client-secret
+databricks secrets put --scope adls-secrets --key tenant-id
+```
 
-Here is an example of how to mount **ADLS Gen2** to **Azure Databricks** using **DBFS**:
+---
+
+### 3. **Mount ADLS Using These Secrets**
+Here’s a full example for mounting **ADLS Gen2** using OAuth:
 
 ```python
-# Define the configuration for the mount point
 configs = {
-    "spark.databricks.secret.scope": "your_scope",
-    "spark.databricks.secret.key": "your_key",
-    "spark.hadoop.fs.azure": "org.apache.hadoop.fs.azure.NativeAzureFileSystem",
-    "spark.hadoop.fs.azure.account.key.your_adls_account_name.blob.core.windows.net": "your_account_key"
+  "fs.azure.account.auth.type": "OAuth",
+  "fs.azure.account.oauth.provider.type": "org.apache.hadoop.fs.azurebfs.oauth2.ClientCredsTokenProvider",
+  "fs.azure.account.oauth2.client.id": dbutils.secrets.get(scope="adls-secrets", key="client-id"),
+  "fs.azure.account.oauth2.client.secret": dbutils.secrets.get(scope="adls-secrets", key="client-secret"),
+  "fs.azure.account.oauth2.client.endpoint": f"https://login.microsoftonline.com/{dbutils.secrets.get(scope='adls-secrets', key='tenant-id')}/oauth2/token"
 }
 
-# Mount the ADLS Gen2 to DBFS
+# Replace <storage_account>, <container>, and <mount_point>
 dbutils.fs.mount(
-    source = "abfss://your-container-name@your-adls-account-name.dfs.core.windows.net/",
-    mount_point = "/mnt/your_mount_point",
-    extra_configs = configs
+  source = "abfss://<container>@<storage_account>.dfs.core.windows.net/",
+  mount_point = "/mnt/<mount_point>",
+  extra_configs = configs
 )
 ```
 
-Make sure to replace `"your-adls-account-name"`, `"your-container-name"`, and `"your_mount_point"` with actual values.
+✅ Once mounted, you can use paths like `/mnt/mount_point/yourfile.parquet`.
 
-### **Additional Considerations**
+---
 
-1. **DNS Resolution for Private Endpoint**:
-   - Make sure that the **DNS resolution** for the private endpoint is properly set up. The DNS settings should resolve the ADLS endpoint to the **private IP address** within the VNet.
-   - You can configure **Azure DNS Private Zones** to manage DNS resolution within your VNet.
+## 🔐 Alternative: **Direct ABFS URI Access** (No mount needed)
 
-2. **VNet Peering (if necessary)**:
-   - If your **Databricks workspace** and **ADLS private endpoint** are in different VNets, you’ll need to set up **VNet Peering** between those VNets to ensure that the traffic can flow between them.
+Some orgs **avoid mounts in production** and prefer using ABFS URIs directly:
 
-3. **Security and Permissions**:
-   - Ensure that the **Databricks cluster** has the necessary permissions to access the private endpoint. This typically involves granting the required **Azure RBAC** permissions (such as **Storage Blob Data Reader**) to the **Databricks Managed Identity** or **Service Principal**.
-   
-4. **Firewalls and Virtual Networks**:
-   - Ensure that the **ADLS** firewall settings allow traffic from the Databricks subnet or VNet.
-   - If ADLS has a **firewall rule** restricting access to specific networks, ensure that the VNet where Databricks is running is allowed.
+```python
+df = spark.read.format("parquet").load("abfss://<container>@<storageaccount>.dfs.core.windows.net/folder/file.parquet")
+```
 
-# **Summary of Steps**
+✅ This is **stateless** and **more manageable in large-scale environments**.
 
+## ✅ TL;DR:
+
+> Even when ADF and ADB are in the same VNet and ADLS is on a private endpoint, you **must configure authentication (SPN + secrets)** before mounting ADLS in Databricks.  
+>  
+> **Alternative:** Use **ABFS paths** directly for a stateless, secure, and scalable setup.
+
+---------------------------------------------
+--------------------------------------------
+
+## What if ADF and ADB are not setup in the same Vnet, then it has to be taken care while setting up the environment at the begining. 
 1. **Create a private endpoint for ADLS** and associate it with a **VNet**.
 2. **Configure Azure Databricks** to use **VNet Injection** for VNet access.
-3. **Mount ADLS to Databricks** using a private IP address through the VNet.
-4. **Ensure DNS resolution** is set up correctly for private endpoints.
-5. **Ensure appropriate permissions** and firewall settings for secure access.
 
-By implementing **Private Link** and **VNet integration**, you can securely connect **Azure Databricks** to **Azure Data Lake Storage (ADLS)**, even when ADLS is restricted to **private endpoints** only.
+
