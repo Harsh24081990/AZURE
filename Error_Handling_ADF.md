@@ -174,3 +174,7 @@ You can also use the **Web Activity** in ADF to trigger an external system (like
 4. Integrate **Web Activity** or trigger a **Logic App** or **Function** directly from the pipeline to automate the notification process.
 
 This method ensures you handle rejected rows efficiently while automating the notification process when an ADF pipeline fails or encounters data issues.
+
+----------------------------------
+#### QUE : how to check content of the error.csv using logic apps ? If any errored out rows present or not. 
+https://github.com/Harsh24081990/azure/blob/main/logic_App_read_error_file.md
