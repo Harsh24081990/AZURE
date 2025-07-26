@@ -1,4 +1,4 @@
-##### Q: there are multiple folders in a ADLS containers. having multiple files in each folders. How to create ADF pipeline for copying all the folders files based on some conditions. For example if conditon1 is satisfied then only copy the file from folder1, if condition 2 is satisfied then only copy from folder2 etc.. Write the steps /activities to achieve this using a single ADF pipeline. <img width="1070" height="172" alt="image" src="https://github.com/user-attachments/assets/e2cb3511-5d04-4797-a282-9fa6500eed17" />
+##### Q: there are multiple folders in a ADLS containers. having multiple files in each folders. How to create ADF pipeline for copying all the folders files based on some conditions. For example if conditon1 is satisfied then only copy the file from folder1, if condition 2 is satisfied then only copy from folder2 etc.. Write the steps /activities to achieve this using a single ADF pipeline.
 
 ✅ you can centralize all folder conditions in a **file or table**, then use a **Lookup** + **ForEach** + **If Condition** pattern in ADF. Here's how:
 
