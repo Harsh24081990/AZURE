@@ -144,3 +144,93 @@ Store results in a SQL table or log file with:
 - Timestamp: `@utcnow()`
 
 ---
+
+
+-----------------
+-----------------
+-----------------
+
+In ADF, logging during Copy Activity means capturing key runtime data like row counts, pipeline name, status, etc., and writing it to a target (SQL table, file, Log Analytics, etc.) for auditing or reconciliation.
+
+
+---
+
+✅ What You Can Log:
+
+Source/target row counts
+
+Copy duration
+
+Pipeline/activity name
+
+Status (success/failure)
+
+Timestamps
+
+Source/target table names
+
+
+
+---
+
+✅ How to Implement Logging in ADF (Basic Method):
+
+🔸 Option 1: Log to SQL Table
+
+1. Create a SQL table (e.g., CopyLog):
+
+CREATE TABLE CopyLog (
+    PipelineName NVARCHAR(100),
+    ActivityName NVARCHAR(100),
+    SourceRowCount INT,
+    TargetRowCount INT,
+    Status NVARCHAR(20),
+    LogTime DATETIME DEFAULT GETDATE()
+);
+
+
+2. In ADF pipeline:
+
+Use Copy Activity
+
+Capture @activity('CopyData').output.rowsRead and rowsCopied
+
+Use Stored Procedure Activity or another Copy Activity to insert this into CopyLog table
+
+
+
+3. Use pipeline/system variables like:
+
+@pipeline().Pipeline
+
+@activity('CopyData').status
+
+@utcNow() for timestamp
+
+
+
+
+
+---
+
+🔸 Option 2: Log to Log Analytics
+
+1. Enable Diagnostic Logs in ADF
+
+
+2. Route them to Log Analytics
+
+
+3. Use Kusto queries to view ADF run logs:
+
+ADFActivityRun
+| where PipelineName_s == "MyPipeline"
+| project ActivityName_s, Status_s, RowsRead_d, RowsWritten_d, Output
+
+
+
+
+---
+
+Let me know which target (SQL, file, or Log Analytics) you prefer and I’ll give you exact steps/code.
+
