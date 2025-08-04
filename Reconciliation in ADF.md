@@ -179,6 +179,7 @@ Source/target table names
 
 1. Create a SQL table (e.g., CopyLog):
 
+```
 CREATE TABLE CopyLog (
     PipelineName NVARCHAR(100),
     ActivityName NVARCHAR(100),
@@ -188,6 +189,7 @@ CREATE TABLE CopyLog (
     LogTime DATETIME DEFAULT GETDATE()
 );
 
+```
 
 2. In ADF pipeline:
 
@@ -223,11 +225,12 @@ Use Stored Procedure Activity or another Copy Activity to insert this into CopyL
 
 3. Use Kusto queries to view ADF run logs:
 
+```
 ADFActivityRun
 | where PipelineName_s == "MyPipeline"
 | project ActivityName_s, Status_s, RowsRead_d, RowsWritten_d, Output
 
-
+```
 
 
 ---
