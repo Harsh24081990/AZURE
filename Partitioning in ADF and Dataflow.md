@@ -24,6 +24,7 @@
 ---
 
 #### Note: 
-- HASH --> same key values always go to the same partition.
-- Round Robin --> Distributes rows evenly in a rotating sequence, ignoring column values.
+- HASH --> same key values always go to the same partition.need to select one or more columns whose values will be hashed.
+- Round Robin --> Distributes rows evenly in a rotating sequence, ignoring column values. No need to mention column names.
+- Key --> Need rto provide keys (column names) we want to grouped in the same partition.
 
