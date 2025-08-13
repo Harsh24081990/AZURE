@@ -2,13 +2,15 @@
 
 1. **Access token** – Use a Databricks personal access token.
 2. **Azure Managed Identity (system assigned and user assigned)** – Uses the managed identity of ADF to authenticate to Databricks.
-3. **Service Principal** – Authenticate via an Azure AD service principal.
+
 
 **Which to select:**
 
 * For **production**, **Managed Identity** is preferred (more secure, no secrets in ADF).
+* System-assigned MI – easiest if you don’t need multiple identities.
+* User-assigned MI – if you want a dedicated identity for audit or access control purposes.
 * **Access token** can be used for **testing/dev** or if Managed Identity isn’t set up.
-* **Service Principal** is used in scenarios where Managed Identity is not possible, or you need more granular Azure AD control.
+
 
 ------------------------------------
 
