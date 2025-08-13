@@ -32,8 +32,9 @@ The **difference between Managed Identity (MI)** and **Service Principal (SP)** 
 
 
 ------
+-----
 
-## Managed Identity setup example:-
+# Managed Identity setup example:-
 
 Here’s how you’d **set up and use Managed Identity (MI)** for your **on-prem SQL Server → Azure ADLS** pipeline in **ADF production**:
 
