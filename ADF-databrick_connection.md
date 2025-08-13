@@ -1,7 +1,7 @@
 ### Note : In **Azure Data Factory (ADF) Notebook activity** for **Databricks**, when you create a **Databricks linked service**, the **Authentication method** dropdown usually has these options:
 
 1. **Access token** – Use a Databricks personal access token.
-2. **Azure Managed Identity** – Uses the managed identity of ADF to authenticate to Databricks.
+2. **Azure Managed Identity (system assigned and user assigned)** – Uses the managed identity of ADF to authenticate to Databricks.
 3. **Service Principal** – Authenticate via an Azure AD service principal.
 
 **Which to select:**
