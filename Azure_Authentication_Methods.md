@@ -4,7 +4,7 @@
 	1. Access Keys (Shared Key) → Full account-level key, legacy/simple, least secure.
 	2. SAS Token (Shared Access Signature) → Time-bound, permission-limited token.
 	3. Service Principal (SP) → Azure AD app with client ID + secret/certificate.
-Managed Identity (MI) → Azure-managed service identity, no secrets.
+    4. Managed Identity (MI) → Azure-managed service identity, no secrets.
 
 --------------------------------------------------
 
