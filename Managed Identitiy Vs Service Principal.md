@@ -27,3 +27,82 @@ The **difference between Managed Identity (MI)** and **Service Principal (SP)** 
 | **Use case**  | Single resource accessing Azure resources.                               | Multiple resources needing the **same identity** and permissions.       |
 | **Example**   | ADF with its own MI connecting to ADLS.                                  | ADF + Databricks + Azure Function all using **same** MI to access ADLS. |
 
+
+
+
+
+------
+
+## Managed Identity setup example:-
+
+Here’s how you’d **set up and use Managed Identity (MI)** for your **on-prem SQL Server → Azure ADLS** pipeline in **ADF production**:
+
+---
+
+## **1️⃣ Ensure your ADF has a Managed Identity**
+
+* Go to **Azure Portal → your Data Factory → Identity (in left panel)**.
+* Under **System assigned**, set **Status = On** → **Save**.
+* This creates an MI in Azure AD (no password/secret needed).
+
+---
+
+## **2️⃣ Grant ADF’s MI access to ADLS**
+
+* Go to **ADLS Storage Account → Access Control (IAM)**.
+* Click **Add role assignment**:
+
+  * Role: **Storage Blob Data Contributor** (allows read/write).
+  * Assign access to: **Managed identity**.
+  * Select your Data Factory name → **Save**.
+
+---
+
+## **3️⃣ Create a Linked Service for ADLS with MI Auth**
+
+* In **ADF → Manage → Linked services → New**.
+* Select **Azure Data Lake Storage Gen2**.
+* Authentication method: **Managed Identity**.
+* Storage account name: your ADLS account.
+* No keys or secrets needed.
+
+---
+
+## **4️⃣ Create a Linked Service for On-Prem SQL Server**
+
+* You can’t use MI here (SQL Server is on-prem).
+* Use **Self-Hosted Integration Runtime (SHIR)**.
+* Authentication: SQL Auth (store username/password in **Azure Key Vault**).
+* Configure SHIR to run on a VM/server in your network.
+
+---
+
+## **5️⃣ Create a Copy Pipeline**
+
+* Source: **SQL Server Linked Service** (via SHIR).
+* Sink: **ADLS Linked Service** (via MI).
+* Use parallel copy (partitioned queries) for huge data.
+* Use Parquet/Delta format for performance.
+
+---
+
+## **6️⃣ How the Authentication Works**
+
+* When ADF writes to ADLS:
+
+  * ADF calls Azure AD using its MI.
+  * Azure AD verifies MI’s identity.
+  * MI’s RBAC role on ADLS grants it access.
+* No keys, SAS tokens, or secrets are stored anywhere.
+
+---
+
+✅ **Advantages**:
+
+* No secret rotation burden.
+* Fully Azure-managed security.
+* Works seamlessly for Azure-to-Azure communication.
+
+---
+
+
