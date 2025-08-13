@@ -1,6 +1,16 @@
+
+# In General For Azure resource authentication, those four cover the main real-world options:
+
+	1. Access Keys (Shared Key) → Full account-level key, legacy/simple, least secure.
+	2. SAS Token (Shared Access Signature) → Time-bound, permission-limited token.
+	3. Service Principal (SP) → Azure AD app with client ID + secret/certificate.
+Managed Identity (MI) → Azure-managed service identity, no secrets.
+
+--------------------------------------------------
+
 For **ADLS Gen2**, these authentication methods are available:
 
-1. **Azure Active Directory (AAD)-based**
+1. **Azure Active Directory (AAD / Entra ID)-based**
 
    * **Managed Identity (System-assigned / User-assigned)** → Recommended for production.
    * **Service Principal with Client Secret** → Store secret in Key Vault; needs RBAC role.
