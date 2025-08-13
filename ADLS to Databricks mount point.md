@@ -1,3 +1,4 @@
+### Note : Mounting is optional. Connection is mandatory. Once connection is setup, using abfss:// path directly is more secure.
 ----------
 Best Practice to use mount points --> https://github.com/Harsh24081990/databricks/blob/main/Mount_point_best_practice.md
 
