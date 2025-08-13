@@ -1,4 +1,18 @@
-# How to connect databricks notebook with ADF ?
+### Note : In **Azure Data Factory (ADF) Notebook activity** for **Databricks**, when you create a **Databricks linked service**, the **Authentication method** dropdown usually has these options:
+
+1. **Access token** – Use a Databricks personal access token.
+2. **Azure Managed Identity** – Uses the managed identity of ADF to authenticate to Databricks.
+3. **Service Principal** – Authenticate via an Azure AD service principal.
+
+**Which to select:**
+
+* For **production**, **Managed Identity** is preferred (more secure, no secrets in ADF).
+* **Access token** can be used for **testing/dev** or if Managed Identity isn’t set up.
+* **Service Principal** is used in scenarios where Managed Identity is not possible, or you need more granular Azure AD control.
+
+------------------------------------
+
+# Steps to connect databricks notebook with ADF ?
 
 - Create a linked service in ADF - `Azure Databricks delta lake`
 
