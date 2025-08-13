@@ -1,3 +1,6 @@
+### Note : Mounting is optional. Connection is mandatory. Once connection is setup, using abfss:// path directly is more secure.
+------
+
 # How to connect databrick with Azure Storage Containers (ADLS/Blob) ?
 
 For connecting databricks with ADLS we need to create `Mount Point`. This mounting can be done using following 3 options:-
