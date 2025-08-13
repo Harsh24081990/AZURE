@@ -70,7 +70,7 @@ Only works from Azure-hosted resources to Azure services that support Azure AD a
 Azure Data Factory pipeline writes to ADLS using its system-assigned MI with RBAC role.
 
 --------------------------
----=============================
+--- ========================================================
 
 # For **ADLS Gen2**, these authentication methods are available:
 
